@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1120"><title>HABITat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HABITat">
+</head><body>
+<section id="auth" class="auth">
+  <canvas id="authbg"></canvas>
+  <div class="auth-card">
+    <div id="au-egg" class="au-egg"></div>
+    <h1 class="title"><span style="--i:0">H</span><span style="--i:1">A</span><span style="--i:2">B</span><span style="--i:3">I</span><span style="--i:4">T</span><span style="--i:5">a</span><span style="--i:6">t</span></h1>
+    <p class="sub" id="au-sub">Grow good habits. Hatch animals. Build your farm.</p>
+    <p id="au-inv" class="inv" hidden></p>
+    <div class="panel">
+      <div class="seg"><button id="au-new" class="on">New player</button><button id="au-old">I have an account</button></div>
+      <input id="au-name" placeholder="Pick a player name" autocomplete="username" maxlength="20">
+      <input id="au-pass" type="password" placeholder="Make a password (6+ letters)" autocomplete="new-password">
+      <div id="au-extra" class="au-extra">
+        <input id="au-email" type="email" placeholder="Email" autocomplete="email" maxlength="120">
+        <div class="row"><select id="au-age" aria-label="Age range"><option value="">Age range</option><option>13-17</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45+</option></select>
+        <select id="au-gender" aria-label="Gender"><option value="">Gender</option><option value="woman">Woman</option><option value="man">Man</option><option value="nonbinary">Non-binary</option><option value="other">Something else</option><option value="prefer_not">Prefer not to say</option></select></div>
+        <p class="fine" style="margin-top:2px">Pick your profile face</p><div class="faces6" id="au-faces"></div>
+      </div>
+      <button id="au-go" class="btn amber big">Start playing!</button>
+      <p id="au-err" class="err"></p>
+      <p class="fine">Free to play. We only use your email for your account, never for ads.</p>
+    </div>
+  </div>
+</section>
+<div id="app" hidden>
+  <header class="hud">
+    <div class="who"><canvas id="avatar" width="40" height="44"></canvas><div><div class="lv" id="h-lv">Lv 1</div><div id="h-name" class="nm"></div></div></div>
+    <div class="pill" id="tokpill"><span class="coin">&#10047;</span><b id="h-coins">0</b></div>
+    <div class="pill"><span class="fl" aria-hidden="true"></span><b id="h-streak">0</b></div>
+    <button class="help" id="h-help" aria-label="How it works">?</button>
+  </header>
+  <main>
+    <section id="tab-village" class="tab">
+      <div id="mission" class="mission"></div>
+      <div id="alerts" class="alerts"></div>
+      <div class="cwrap"><canvas id="village" width="320" height="384"></canvas></div>
+      <div id="roomfeed" class="feed2" hidden></div>
+      <div class="stats" id="stats"></div>
+      <div id="info" class="info">Tap an animal to meet it, or a building to see what it does.</div>
+      <div id="queue" class="queue"></div>
+      <div id="buildwrap" class="tab">
+        <h3 class="sec">Build</h3>
+        <div class="cats" id="cats"></div>
+        <div class="cards" id="cards"></div>
+        <div id="bdetail"></div>
+      </div>
+      <div id="landbox"></div>
+      <div id="dexwrap" class="tab"><h3 class="sec" id="dexttl">Your animals</h3><div id="dex" class="dex"></div></div>
+      <div id="devbox"></div>
+    </section>
+    <section id="tab-habits" class="tab" hidden></section>
+    <section id="tab-world" class="tab" hidden></section>
+    <section id="tab-crew" class="tab" hidden></section>
+  </main>
+  <nav class="nav" id="nav">
+    <button data-tab="village" class="on"><i class="ic ic-home"></i>Home</button>
+    <button data-tab="habits"><i class="ic ic-check"></i>Show up</button>
+    <button data-tab="world"><i class="ic ic-globe"></i>World</button>
+    <button data-tab="crew"><i class="ic ic-crew"></i>Crew</button>
+  </nav>
+</div>
+<button id="refreshbtn" class="refreshbtn" hidden aria-label="Refresh the app" title="Refresh"><span>&#8635;</span></button>
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden><div class="mcard" id="mcard"></div></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<script src="game.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body></html>

@@ -1,0 +1,18 @@
+# Render Blueprint: New > Blueprint, pick this repo, then set ANTHROPIC_API_KEY in the dashboard.
+services:
+  - type: web
+    name: showup
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid plan (about $7/month); the free plan loses all data on every restart
+    healthCheckPath: /healthz
+    envVars:
+      - key: GAME_SPEED
+        value: "12"
+      - key: TZ_OFFSET_HOURS
+        value: "7"
+      - key: ANTHROPIC_API_KEY
+        sync: false          # you type this in the Render dashboard; never commit it
+    disk:
+      name: showup-data
+      mountPath: /data
+      sizeGB: 1

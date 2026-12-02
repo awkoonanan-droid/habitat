@@ -1,0 +1,9 @@
+# ShowUp: Python standard library only, no packages to install.
+FROM python:3.12-slim
+WORKDIR /app
+COPY server.py ./
+COPY static ./static
+ENV SHOWUP_DATA=/data PORT=8765 TZ_OFFSET_HOURS=7
+RUN mkdir -p /data
+EXPOSE 8765
+CMD ["python", "server.py"]
